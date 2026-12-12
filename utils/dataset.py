@@ -8,8 +8,8 @@ from torchvision import transforms
 
 class ReflectionDataset(Dataset):
     def __init__(self, reflect_dir, clean_dir, transform=None):
-        self.reflect_dir = reflect_dir
-        self.clean_dir = clean_dir
+        self.reflect_dir = Path(reflect_dir)
+        self.clean_dir = Path(clean_dir)
         
         # 기본 transform 설정
         if transform is None:
@@ -23,7 +23,13 @@ class ReflectionDataset(Dataset):
             self.transform = transform
             
         # 이미지 파일 리스트 가져오기
-        self.image_files = sorted(list(reflect_dir.glob("*.jpg")))
+        self.image_files = sorted(
+            path for path in self.reflect_dir.iterdir()
+            if path.is_file() and path.suffix.lower() in {".jpg", ".jpeg", ".png"}
+        )
+        for path in self.image_files:
+            if not (self.clean_dir / path.name).is_file():
+                raise FileNotFoundError(f"Missing clean partner for {path.name}")
         
     def __len__(self):
         return len(self.image_files)

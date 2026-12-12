@@ -29,10 +29,10 @@ class ReflectionRemovalModel(torch.nn.Module):
     def __init__(self, config):
         super().__init__()
         
-        dims = [96, 192, 384, 768]
-        depths = [2, 2, 6, 2]
-        num_heads = [3, 6, 12, 24]
-        window_size = 8
+        dims = [config.HIDDEN_DIM * 2**i for i in range(4)]
+        depths = config.DEPTHS
+        num_heads = [config.NUM_HEADS * 2**i for i in range(4)]
+        window_size = config.WINDOW_SIZE
         
         # print("\nModel dimensions:")
         # print(f"Initial hidden dim: {dims[0]}")
@@ -69,7 +69,7 @@ class ReflectionRemovalModel(torch.nn.Module):
         ])
         
         # Final layer
-        self.final_layer = torch.nn.Conv2d(96, 3, 1)
+        self.final_layer = torch.nn.Conv2d(dims[0], 3, 1)
         
     def forward(self, x, condition, t):
         # print("\nForward pass:")
@@ -120,12 +120,8 @@ class StageBlock(torch.nn.Module):
         
         # Channel adjustment for decoder
         if is_decoder:
-            if dim == 384:
-                input_dim = 768 + 768  # 768(previous) + 768(skip)
-            elif dim == 192:
-                input_dim = 192 + 384  # 192(previous) + 384(skip)
-            else:  # dim == 96
-                input_dim = 96 + 192   # 96(previous) + 192(skip)
+            # The first decoder joins the bottleneck with an equally wide skip.
+            input_dim = dim * (4 if dim == 4 * config.HIDDEN_DIM else 3)
                 
             self.channel_proj = torch.nn.Sequential(
                 torch.nn.Conv2d(input_dim, dim, 1),
@@ -134,13 +130,13 @@ class StageBlock(torch.nn.Module):
             # print(f"Decoder channel projection: {input_dim} -> {dim}")
             
             # Spatial upsampling
-            if dim == 96:  # 마지막 decoder block
+            if dim == config.HIDDEN_DIM:  # 마지막 decoder block
                 self.spatial_change = torch.nn.ConvTranspose2d(dim, dim, kernel_size=2, stride=2)
                 # print(f"Decoder spatial change (final): {dim} -> {dim}")
             else:
                 self.spatial_change = torch.nn.ConvTranspose2d(dim, dim // 2, kernel_size=2, stride=2)
                 # print(f"Decoder spatial change: {dim} -> {dim // 2}")
-        elif is_encoder and dim != 768:
+        elif is_encoder and dim != 8 * config.HIDDEN_DIM:
             self.channel_proj = None
             self.spatial_change = torch.nn.Conv2d(dim, dim * 2, kernel_size=2, stride=2)
             # print(f"Encoder spatial change: {dim} -> {dim * 2}")
@@ -221,11 +217,13 @@ def main():
     
     # Split train dataset into train and validation sets
     total_size = len(train_dataset)
+    if total_size < 2:
+        raise ValueError(f"Need at least two image pairs under {Config.DATA_ROOT}")
     train_size = int(0.9 * total_size)  # 90% for training
     val_size = total_size - train_size   # 10% for validation
     
     train_dataset, val_dataset = torch.utils.data.random_split(
-        train_dataset, [train_size, val_size]
+        train_dataset, [train_size, val_size], generator=torch.Generator().manual_seed(42)
     )
     
     # Create dataloaders
@@ -234,7 +232,7 @@ def main():
         batch_size=Config.BATCH_SIZE,
         shuffle=True,
         num_workers=Config.NUM_WORKERS,
-        pin_memory=True
+        pin_memory=Config.DEVICE == "cuda"
     )
     
     val_loader = DataLoader(
@@ -242,7 +240,7 @@ def main():
         batch_size=Config.BATCH_SIZE,
         shuffle=False,
         num_workers=Config.NUM_WORKERS,
-        pin_memory=True
+        pin_memory=Config.DEVICE == "cuda"
     )
     
     # Initialize models

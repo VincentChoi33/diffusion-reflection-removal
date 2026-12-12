@@ -6,7 +6,6 @@ from tqdm import tqdm
 import time
 import logging
 from datetime import datetime
-import wandb
 
 class AverageMeter:
     """Computes and stores the average and current value"""
@@ -35,6 +34,8 @@ class Trainer:
         
         self.device = config.DEVICE
         self.epochs = config.NUM_EPOCHS
+        self.start_epoch = 1
+        self.best_loss = float("inf")
         
         # Setup optimizer
         self.optimizer = torch.optim.AdamW(
@@ -64,7 +65,9 @@ class Trainer:
     
     def setup_wandb(self):
         """Initialize wandb project"""
-        wandb.init(
+        import wandb
+        self.wandb = wandb
+        self.wandb.init(
             project=self.config.WANDB_PROJECT,
             entity=self.config.WANDB_ENTITY,
             config={
@@ -93,9 +96,7 @@ class Trainer:
     
     def train(self):
         """Main training loop"""
-        best_loss = float('inf')
-        
-        for epoch in range(1, self.epochs + 1):
+        for epoch in range(self.start_epoch, self.epochs + 1):
             # Train for one epoch
             train_loss = self.train_epoch(epoch)
             
@@ -108,22 +109,30 @@ class Trainer:
                 metrics["val_loss"] = val_loss
             
             if self.config.WANDB_ENABLED:
-                wandb.log(metrics)
+                self.wandb.log(metrics)
             
             self.logger.info(f"Epoch {epoch} - Train Loss: {train_loss:.6f}" + 
                            (f" - Val Loss: {val_loss:.6f}" if val_loss is not None else ""))
             
-            # Save checkpoint
-            if val_loss is not None and val_loss < best_loss:
-                best_loss = val_loss
+            # Store the schedule for the next epoch in every checkpoint.
+            self.scheduler.step()
+            if val_loss is not None and val_loss < self.best_loss:
+                self.best_loss = val_loss
                 self.save_checkpoint(epoch, is_best=True)
             
             if epoch % 10 == 0:
                 self.save_checkpoint(epoch)
             
-            # Update learning rate
-            self.scheduler.step()
-    
+    def load_checkpoint(self, path):
+        """Restore a training snapshot and continue after its last completed epoch."""
+        checkpoint = torch.load(path, map_location=self.device, weights_only=True)
+        self.model.load_state_dict(checkpoint["model_state_dict"])
+        self.optimizer.load_state_dict(checkpoint["optimizer_state_dict"])
+        self.scheduler.load_state_dict(checkpoint["scheduler_state_dict"])
+        self.start_epoch = checkpoint["epoch"] + 1
+        self.best_loss = checkpoint.get("best_loss", float("inf"))
+        return checkpoint["epoch"]
+
     def train_epoch(self, epoch):
         self.model.train()
         total_loss = 0
@@ -152,7 +161,7 @@ class Trainer:
                 pbar.set_postfix({'loss': loss.item()})
                 
                 if self.config.WANDB_ENABLED:
-                    wandb.log({"batch_loss": loss.item()})
+                    self.wandb.log({"batch_loss": loss.item()})
         
         return total_loss / len(self.train_loader)
     
@@ -184,6 +193,7 @@ class Trainer:
         """Save model checkpoint"""
         checkpoint = {
             'epoch': epoch,
+            'best_loss': self.best_loss,
             'model_state_dict': self.model.state_dict(),
             'optimizer_state_dict': self.optimizer.state_dict(),
             'scheduler_state_dict': self.scheduler.state_dict(),
@@ -198,4 +208,4 @@ class Trainer:
         self.logger.info(f"Saved checkpoint: {path}")
         
         if self.config.WANDB_ENABLED:
-            wandb.save(str(path))
+            self.wandb.save(str(path))

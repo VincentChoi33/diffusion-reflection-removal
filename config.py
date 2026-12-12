@@ -4,7 +4,7 @@ from pathlib import Path
 
 class Config:
     # Paths
-    PROJECT_ROOT = Path(os.environ.get("REFLECTION_PROJECT_ROOT", "/data/reflection"))
+    PROJECT_ROOT = Path(os.environ.get("REFLECTION_PROJECT_ROOT", Path(__file__).resolve().parent))
     DATA_ROOT = Path(os.environ.get("REFLECTION_DATA_ROOT", str(PROJECT_ROOT / "data" / "real")))
     REFLECT_DIR = DATA_ROOT / "blended"
     CLEAN_DIR = DATA_ROOT / "transmission_layer"
@@ -42,5 +42,5 @@ class Config:
     
     # Wandb Configuration
     WANDB_PROJECT = os.environ.get("WANDB_PROJECT", "diffusion-reflection-removal")
-    WANDB_ENTITY = os.environ.get("WANDB_ENTITY", "bigchoi3449")
-    WANDB_ENABLED = True
+    WANDB_ENTITY = os.environ.get("WANDB_ENTITY")
+    WANDB_ENABLED = os.environ.get("WANDB_ENABLED", "0") == "1"

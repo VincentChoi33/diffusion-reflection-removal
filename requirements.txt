@@ -1,8 +1,7 @@
-# requirements.txt
-torch>=1.9.0
-torchvision>=0.10.0
-numpy>=1.19.2
-Pillow>=8.0.0
-tqdm>=4.50.0
-matplotlib>=3.3.2
-einops>=0.3.0
+torch>=2.6,<3
+torchvision>=0.21,<1
+numpy>=1.26,<3
+Pillow>=10,<14
+tqdm>=4.66,<5
+matplotlib>=3.8,<4
+scikit-image>=0.24,<1

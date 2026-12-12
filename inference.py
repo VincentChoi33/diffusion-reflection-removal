@@ -3,7 +3,8 @@ import argparse
 from PIL import Image
 import torchvision.transforms as transforms
 from models.diffusion import ConditionedDiffusionModel
-from train import ReflectionRemovalModel, Config
+from config import Config
+from train import ReflectionRemovalModel
 import os
 from tqdm import tqdm
 
@@ -23,7 +24,7 @@ def save_image(tensor, path):
         transforms.Normalize(mean=[-0.5/0.5, -0.5/0.5, -0.5/0.5], std=[1/0.5, 1/0.5, 1/0.5]),
         transforms.ToPILImage()
     ])
-    image = transform(tensor.squeeze(0).cpu())
+    image = transform(tensor.squeeze(0).cpu().clamp(-1, 1))
     image.save(path)
 
 def main():
@@ -33,6 +34,8 @@ def main():
     parser.add_argument('--checkpoint', type=str, required=True, help='Path to model checkpoint')
     parser.add_argument('--save_interval', type=int, default=50, help='Save image every N timesteps')
     args = parser.parse_args()
+    if args.save_interval <= 0:
+        parser.error("--save_interval must be positive")
 
     # Load model and config
     config = Config()
@@ -42,7 +45,7 @@ def main():
     diffusion = ConditionedDiffusionModel(config)
     
     # Load checkpoint
-    checkpoint = torch.load(args.checkpoint, map_location='cpu')
+    checkpoint = torch.load(args.checkpoint, map_location='cpu', weights_only=True)
     model.load_state_dict(checkpoint['model_state_dict'])
     model.eval()
 

@@ -1,5 +1,6 @@
 # check_paths.py
 from config import Config
+from utils.dataset import ReflectionDataset
 
 def check_data_paths():
     # 경로 존재 확인
@@ -7,8 +8,9 @@ def check_data_paths():
     print(f"Clean directory exists: {Config.CLEAN_DIR.exists()}")
     
     # 각 디렉토리의 이미지 파일 수 확인
-    reflect_images = list(Config.REFLECT_DIR.glob("*.jpg"))
-    clean_images = list(Config.CLEAN_DIR.glob("*.jpg"))
+    dataset = ReflectionDataset(Config.REFLECT_DIR, Config.CLEAN_DIR)
+    reflect_images = dataset.image_files
+    clean_images = [Config.CLEAN_DIR / path.name for path in reflect_images]
     
     print(f"\nNumber of reflection images: {len(reflect_images)}")
     print(f"Number of clean images: {len(clean_images)}")

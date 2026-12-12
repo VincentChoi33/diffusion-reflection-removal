@@ -3,7 +3,7 @@ from torch.utils.data import DataLoader
 from config import Config
 from utils.dataset import ReflectionDataset
 
-def test_dataloader():
+def preview_dataloader():
     # 데이터셋 생성
     dataset = ReflectionDataset(
         reflect_dir=Config.REFLECT_DIR,
@@ -31,4 +31,4 @@ def test_dataloader():
         break
 
 if __name__ == "__main__":
-    test_dataloader()
+    preview_dataloader()
