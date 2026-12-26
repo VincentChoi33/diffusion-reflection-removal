@@ -80,7 +80,7 @@ class DiffusionModel(nn.Module):
             return model_mean + torch.sqrt(posterior_variance_t) * noise
     
     @torch.no_grad()
-    def p_sample_loop(self, model, shape):
+    def p_sample_loop(self, model, shape, **step_kwargs):
         """Complete reverse diffusion sampling"""
         device = next(model.parameters()).device
         b = shape[0]
@@ -94,8 +94,9 @@ class DiffusionModel(nn.Module):
             img = self.p_sample(
                 model,
                 img,
-                torch.full((b,), i, device=device, dtype=torch.long),
-                i
+                t=torch.full((b,), i, device=device, dtype=torch.long),
+                t_index=i,
+                **step_kwargs,
             )
             imgs.append(img.cpu())
         return imgs
@@ -110,9 +111,18 @@ class DiffusionModel(nn.Module):
 
 class ConditionedDiffusionModel(DiffusionModel):
     """Extends DiffusionModel for conditional generation (e.g., reflection removal)"""
-    def __init__(self, config):
-        super().__init__(config)
-    
+    def sample(self, model, condition):
+        """Return the CPU trajectory for a batch of conditioned images."""
+        return self.p_sample_loop(model, condition.shape, condition=condition)
+
+    @torch.no_grad()
+    def p_sample_loop(self, model, shape, *, condition):
+        if condition.ndim != 4 or tuple(shape) != tuple(condition.shape):
+            raise ValueError("Expected a matching batch of BCHW conditioning images")
+        return super().p_sample_loop(
+            model, shape, condition=condition.to(next(model.parameters()).device)
+        )
+
     def p_losses(self, denoise_model, x_start, condition, t, noise=None, loss_type="l2"):
         """Calculate loss for training with conditioning"""
         if noise is None:

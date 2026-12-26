@@ -22,7 +22,9 @@ Across all 95 images, RDNet averaged 26.3704 dB PSNR and 0.8744 SSIM. DAI averag
 
 ## Check the original model on CPU
 
-The Swin encoder and decoder condition each denoising step on the input photograph. The tests use a smaller configuration and synthetic images to exercise pairing, gradients, one reverse step and a checkpoint round trip. No weights or datasets are required.
+The Swin encoder and decoder condition each denoising step on the input photograph. The tests use a smaller configuration and synthetic images to exercise pairing, gradients, a four-step reverse trajectory and a checkpoint round trip. No weights or datasets are required.
+
+For the in-memory API, call `diffusion.sample(model, condition=batch)` with a normalized RGB batch shaped `[B, 3, H, H]` (H divisible by 8). This retains every step on CPU. Use the inference CLI below for long runs.
 
 ```bash
 python -m venv .venv
