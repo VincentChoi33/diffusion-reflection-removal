@@ -1,0 +1,5 @@
+# CPU scoring and synthetic fixtures. No training or inference stack.
+numpy>=1.26,<3
+Pillow>=10,<14
+scikit-image>=0.24,<1
+tqdm>=4.66,<5

@@ -4,7 +4,6 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-
 METHODS = ["input", "rdnet", "dai", "gt"]
 DATASET_MAP = {
     "Real20": "test/real20_420",
@@ -14,12 +13,17 @@ DATASET_MAP = {
 
 
 def open_img(path):
-    return Image.open(path).convert("RGB")
+    with Image.open(path) as img:
+        return img.convert("RGB")
 
 
 def select_files(metrics_path, top_n=3):
     data = json.loads(Path(metrics_path).read_text())
-    samples = sorted(data["samples"], key=lambda x: x["psnr"], reverse=True)
+
+    def rank(row):
+        return float("inf") if row.get("exact_match") else row["psnr"]
+
+    samples = sorted(data["samples"], key=rank, reverse=True)
     picks = []
     if samples:
         picks.append(samples[0]["file"])
@@ -30,29 +34,51 @@ def select_files(metrics_path, top_n=3):
     return list(dict.fromkeys(picks))[:top_n]
 
 
+def result_index(directory):
+    path = directory / "metrics.json"
+    if not path.exists():
+        return None  # Legacy layout with explicit --files and no report.
+    samples = json.loads(path.read_text(encoding="utf-8"))["samples"]
+    rows = {row["file"]: row for row in samples}
+    if len(rows) != len(samples):
+        raise ValueError(f"Duplicate entries in {path}")
+    return rows
+
+
+def filename(name):
+    if not name or Path(name).name != name or name in {".", ".."}:
+        raise ValueError(f"Expected a single filename: {name}")
+    return name
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-root", required=True)
     parser.add_argument("--rdnet-root", required=True)
     parser.add_argument("--dai-root", required=True)
-    parser.add_argument("--dataset", required=True)
+    parser.add_argument("--dataset", choices=list(DATASET_MAP), required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--files", nargs="*", default=None)
     args = parser.parse_args()
 
-    files = args.files or select_files(Path(args.rdnet_root) / args.dataset / "metrics.json")
-
+    roots = {"rdnet": Path(args.rdnet_root) / args.dataset, "dai": Path(args.dai_root) / args.dataset}
+    reports = {method: result_index(root) for method, root in roots.items()}
+    files = args.files or select_files(roots["rdnet"] / "metrics.json")
     ds_data = Path(args.data_root) / DATASET_MAP[args.dataset]
     rows = []
     for fname in files:
-        paths = {
-            "input": ds_data / "blended" / fname,
-            "rdnet": Path(args.rdnet_root) / args.dataset / "result" / fname,
-            "dai": Path(args.dai_root) / args.dataset / "result" / fname,
-            "gt": ds_data / "transmission_layer" / fname,
-        }
-        if not all(path.exists() for path in paths.values()):
-            continue
+        paths = {"input": ds_data / "blended" / filename(fname)}
+        targets = set()
+        for method, directory in roots.items():
+            index = reports[method]
+            if index is not None and fname not in index:
+                raise ValueError(f"No score for {fname} in {method}")
+            row = index[fname] if index is not None else {}
+            paths[method] = directory / "result" / filename(row.get("prediction_file", fname))
+            targets.add(filename(row.get("target_file", fname)))
+        if len(targets) != 1:
+            raise ValueError(f"Conflicting references for {fname}")
+        paths["gt"] = ds_data / "transmission_layer" / targets.pop()
 
         imgs = [open_img(paths[key]) for key in METHODS]
         target_h = max(img.height for img in imgs)
@@ -60,18 +86,21 @@ def main():
         for img in imgs:
             if img.height != target_h:
                 scale = target_h / img.height
-                img = img.resize((int(img.width * scale), target_h), Image.BICUBIC)
+                img = img.resize((max(1, round(img.width * scale)), target_h), Image.Resampling.BICUBIC)
             row_imgs.append(img)
 
         row_w = sum(img.width for img in row_imgs)
         row = Image.new("RGB", (row_w, target_h + 30), color=(255, 255, 255))
-        draw = ImageDraw.Draw(row)
+        # Draw labels on a separate strip. Even long names cannot overwrite pixels.
+        header = Image.new("RGB", (row_w, 30), "white")
+        draw = ImageDraw.Draw(header)
         x = 0
         for label, img in zip(METHODS, row_imgs):
             row.paste(img, (x, 30))
-            draw.text((x + 4, 8), label, fill=(0, 0, 0))
+            draw.text((x + 4, 16), label, fill=(0, 0, 0))
             x += img.width
-        draw.text((4, target_h + 10), fname, fill=(0, 0, 0))
+        draw.text((4, 1), fname, fill=(0, 0, 0))
+        row.paste(header, (0, 0))
         rows.append(row)
 
     if not rows:
