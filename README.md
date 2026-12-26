@@ -4,6 +4,38 @@ Compare two public methods on 95 paired images, or explore the original conditio
 
 ![Comparison on Real20](docs/assets/real20_targeted.png)
 
+## Can you reproduce the score from the saved pixels?
+
+Try the [synthetic CPU check](scripts/demo_exports.py) with Python 3.12. It uses
+no model weights or photographs. The panels show **a mixture, the supplied
+reflection layer and the reconstructed scene**.
+
+![Synthetic window with reflected lights, the known reflection layer and the reconstruction using that layer.](docs/assets/synthetic-window.png)
+
+```bash
+python3.12 -m venv .venv-eval
+. .venv-eval/bin/activate
+python -m pip install -r requirements-eval.txt
+out=$(mktemp -d)
+python scripts/demo_exports.py --output "$out/demo"
+python -m unittest -v test_exports
+```
+
+Open `$out/demo/preview.png` and `$out/demo/scores/summary.json`.
+
+- **Known layer.** The input contains 65% scene and 35% reflection, rounded
+  to 8-bit RGB. Subtract the supplied reflection and divide by 0.65. The
+  largest reconstruction error is one level per channel in this fixture.
+  The reflection is given, so this cannot measure a model's ability to infer it.
+- **One-level error.** A second test deliberately changes every decoded
+  reference channel by exactly one. MSE is 1 and PSNR must be 48.130804 dB.
+  Re-encoding the prediction as a JPEG can change the pixels after scoring.
+  Both external evaluators now reopen the saved PNG and score those pixels.
+
+The [regression tests](test_exports.py) also check incomplete inputs, exact
+matches, older comparison folders and a model-free DAI output stub.
+The historical 95-pair comparison below uses separate, previously saved scores.
+
 ## Verify the saved comparison
 
 DAI averaged **+0.6014 dB** over RDNet, but RDNet had higher PSNR on **41 of 95** images. DAI had higher SSIM on 65. Each bar below compares the two predictions for one file. Orange bars favor RDNet, green bars favor DAI.
@@ -57,6 +89,24 @@ Use the resume command to continue an interrupted run. No pretrained checkpoint 
 Use separate environments following each upstream model's setup. For RDNet, run XReflection with [the evaluation configuration](configs/rdnet_eval.yml) and score its predictions with [collect_rdnet_results.py](scripts/collect_rdnet_results.py). For DAI, [run_dai_eval.py](scripts/run_dai_eval.py) needs the upstream checkout, its dependencies including `diffusers` and `transformers`, and model weights. Use [make_method_comparison.py](scripts/make_method_comparison.py) to build comparison boards. See [method notes](docs/latest-methods.md) for context.
 
 [Original workflow notes and evaluation examples](https://github.com/VincentChoi33/diffusion-reflection-removal/blob/52867b5b126586f4ba7f7af1b598804810b56021/README.md) are preserved in the project history.
+
+### Reading a new evaluation
+
+- Use a new or empty `--output-root`. Supply one JPEG or PNG for every
+  input and reference, paired by a unique filename stem. An incomplete
+  pairing or missing RDNet prediction stops the run. The files present
+  define the sample set. Use the separate 95-pair check for historical coverage.
+- The sample key `file` stays the input filename. `target_file` identifies the
+  reference and `prediction_file` identifies the lossless PNG under `result/`.
+  The comparison script still reads old reports without those extra fields.
+  Readers that previously opened `result/<file>` should use `prediction_file`.
+- Each row records the predicted and scored sizes as `[width, height]`.
+  Mismatched predictions use bicubic resizing to match the reference.
+  Scores use decoded RGB, range 255 and a 7 × 7 SSIM window. Smaller
+  references are rejected. The labelled comparison is for display only.
+- An exact match has infinite PSNR. The JSON records `exact_match: true`
+  and `psnr: null`. If any pair is exact, `avg_psnr` is also `null` and
+  `exact_matches` gives the count. All samples contribute to mean SSIM.
 
 ## License
 

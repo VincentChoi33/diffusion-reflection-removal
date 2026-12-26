@@ -15,3 +15,18 @@ jobs:
           persist-credentials: false
       - run: python3 scripts/verify_benchmarks.py
       - run: python3 -m unittest -v test_benchmarks
+
+  cpu-exports:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check synthetic RGB exports without training dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/eval"
+          py="$RUNNER_TEMP/eval/bin/python"
+          "$py" -m pip install --only-binary=:all: -r requirements-eval.txt
+          "$py" -m unittest -v test_exports
+          "$py" scripts/demo_exports.py --output "$RUNNER_TEMP/demo"
