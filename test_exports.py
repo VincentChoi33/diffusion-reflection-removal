@@ -289,6 +289,18 @@ class ExportTests(unittest.TestCase):
         self.out = self.root / "different-extension"
         self.assertEqual(self.collect()["samples"][0]["target_file"], "grid.jpeg")
 
+    def test_demo_preserves_the_known_one_level_bound(self):
+        from scripts import demo_exports
+
+        args = ["--output", str(self.out)]
+        demo_exports.main(args)
+        report = strict_json(self.out / "scores/summary.json")["Synthetic"]
+        self.assertEqual(report["count"], 2)
+        expected = read_rgb(self.out / "transmission_layer/window.png").astype(int)
+        actual = read_rgb(self.out / "scores/Synthetic/result/window.png")
+        self.assertEqual(int(np.abs(actual - expected).max()), 1)
+        self.assertFalse(strict_json(self.out / "controls.json")["model_used"])
+
     def test_unsupported_image_does_not_disappear_from_mixed_dataset(self):
         self.pair()
         for folder in (self.inputs, self.targets):

@@ -23,6 +23,7 @@ var/
 # Environments
 .env
 .venv
+.venv-eval/
 env/
 venv/
 ENV/
