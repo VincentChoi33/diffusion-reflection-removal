@@ -7,7 +7,7 @@ from PIL import Image
 import torch
 
 from config import Config
-from models.diffusion import ConditionedDiffusionModel
+from models.diffusion import ConditionedDiffusionModel, DiffusionModel
 from scripts.verify_benchmarks import summarize
 from train import ReflectionRemovalModel
 from utils.dataset import ReflectionDataset
@@ -59,6 +59,44 @@ class ReflectionTests(unittest.TestCase):
             trainer.best_loss = 5.0
             trainer.load_checkpoint(Path(directory) / "checkpoint_epoch_3.pth")
             self.assertEqual((trainer.start_epoch, trainer.best_loss), (4, 0.125))
+
+    def test_full_conditional_sampling(self):
+        config = SmallConfig()
+        model = ReflectionRemovalModel(config).eval()
+        diffusion = ConditionedDiffusionModel(config)
+        condition = torch.rand(2, 3, 16, 16)
+        seen = []
+
+        with self.assertRaisesRegex(ValueError, "matching batch"):
+            diffusion.p_sample_loop(model, (1, 3, 16, 16), condition=condition)
+
+        def record_inputs(module, args):
+            _, image, timestep = args
+            self.assertTrue(torch.equal(image, condition))
+            seen.append(timestep.tolist())
+
+        hook = model.register_forward_pre_hook(record_inputs)
+        self.addCleanup(hook.remove)
+        steps = diffusion.sample(model, condition=condition)
+        self.assertEqual(seen, [[3, 3], [2, 2], [1, 1], [0, 0]])
+        self.assertEqual(len(steps), config.TIMESTEPS)
+        for frame in steps:
+            self.assertEqual(frame.shape, condition.shape)
+            self.assertTrue(torch.isfinite(frame).all())
+            self.assertFalse(frame.requires_grad)
+
+    def test_unconditional_sampling(self):
+        class ZeroDenoiser(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.scale = torch.nn.Parameter(torch.zeros(()))
+
+            def forward(self, image, t):
+                return image * self.scale
+
+        steps = DiffusionModel(SmallConfig()).sample(ZeroDenoiser(), 16, batch_size=1)
+        self.assertEqual(len(steps), 4)
+        self.assertEqual(tuple(steps[-1].shape), (1, 3, 16, 16))
 
     def test_duplicate_benchmark_rows(self):
         sample = {"file": "a.jpg", "psnr": 27, "ssim": 0.8}
