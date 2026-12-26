@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="448" viewBox="0 0 1040 448" role="img">
+<title>DAI leads on 54 of 95 images by PSNR</title>
+<desc>Each bar is a paired PSNR difference in decibels. Positive values favor DAI.</desc>
+<rect width="1040" height="448" fill="#f9faf8"/>
+<g font-family="Arial, sans-serif" fill="#163347">
+<text x="38" y="46" font-size="30" font-weight="bold">DAI leads on 54 of 95 images by PSNR</text>
+<text x="1000" y="45" text-anchor="end" font-size="24">Mean +0.6014 dB</text>
+<text x="40" y="78" font-size="18">DAI minus RDNet in dB  ·  One bar per image, sorted within each dataset</text>
+<g font-size="16" text-anchor="end" fill="#526875">
+<path d="M78 118H1000" stroke="#dce4e5"/>
+<text x="64" y="123">+10</text>
+<path d="M78 183H1000" stroke="#dce4e5"/>
+<text x="64" y="188">+5</text>
+<path d="M78 248H1000" stroke="#8a9ba2"/>
+<text x="64" y="253">0</text>
+<path d="M78 313H1000" stroke="#dce4e5"/>
+<text x="64" y="318">-5</text>
+<path d="M78 378H1000" stroke="#dce4e5"/>
+<text x="64" y="383">-10</text>
+</g>
+<rect x="78.00" y="248.00" width="8.07" height="42.14" fill="#be582c"><title>Real20 / 107.jpg  -3.2417 dB</title></rect>
+<rect x="87.07" y="248.00" width="8.07" height="29.20" fill="#be582c"><title>Real20 / 46.jpg  -2.2464 dB</title></rect>
+<rect x="96.15" y="248.00" width="8.07" height="19.85" fill="#be582c"><title>Real20 / 58.jpg  -1.5267 dB</title></rect>
+<rect x="105.22" y="248.00" width="8.07" height="12.73" fill="#be582c"><title>Real20 / 87.jpg  -0.9792 dB</title></rect>
+<rect x="114.29" y="248.00" width="8.07" height="3.72" fill="#be582c"><title>Real20 / 25.jpg  -0.2858 dB</title></rect>
+<rect x="123.37" y="248.00" width="8.07" height="3.33" fill="#be582c"><title>Real20 / 3.jpg  -0.2563 dB</title></rect>
+<rect x="132.44" y="248.00" width="8.07" height="3.23" fill="#be582c"><title>Real20 / 93.jpg  -0.2487 dB</title></rect>
+<rect x="141.52" y="248.00" width="8.07" height="1.70" fill="#be582c"><title>Real20 / 12.jpg  -0.1311 dB</title></rect>
+<rect x="150.59" y="248.00" width="8.07" height="1.31" fill="#be582c"><title>Real20 / 29.jpg  -0.1004 dB</title></rect>
+<rect x="159.66" y="247.46" width="8.07" height="0.54" fill="#087d77"><title>Real20 / 22.jpg  +0.0414 dB</title></rect>
+<rect x="168.74" y="230.50" width="8.07" height="17.50" fill="#087d77"><title>Real20 / 4.jpg  +1.3461 dB</title></rect>
+<rect x="177.81" y="228.57" width="8.07" height="19.43" fill="#087d77"><title>Real20 / 15.jpg  +1.4946 dB</title></rect>
+<rect x="186.88" y="224.07" width="8.07" height="23.93" fill="#087d77"><title>Real20 / 23.jpg  +1.8408 dB</title></rect>
+<rect x="195.96" y="221.84" width="8.07" height="26.16" fill="#087d77"><title>Real20 / 47.jpg  +2.0125 dB</title></rect>
+<rect x="205.03" y="220.58" width="8.07" height="27.42" fill="#087d77"><title>Real20 / 9.jpg  +2.1092 dB</title></rect>
+<rect x="214.11" y="210.98" width="8.07" height="37.02" fill="#087d77"><title>Real20 / 103.jpg  +2.8478 dB</title></rect>
+<rect x="223.18" y="210.87" width="8.07" height="37.13" fill="#087d77"><title>Real20 / 89.jpg  +2.8558 dB</title></rect>
+<rect x="232.25" y="208.19" width="8.07" height="39.81" fill="#087d77"><title>Real20 / 86.jpg  +3.0626 dB</title></rect>
+<rect x="241.33" y="171.75" width="8.07" height="76.25" fill="#087d77"><title>Real20 / 110.jpg  +5.8656 dB</title></rect>
+<rect x="250.40" y="160.35" width="8.07" height="87.65" fill="#087d77"><title>Real20 / 39.jpg  +6.7422 dB</title></rect>
+<text x="168.74" y="405" text-anchor="middle" font-size="20" font-weight="bold">Real20</text>
+<text x="168.74" y="429" text-anchor="middle" font-size="17">DAI higher on 11/20</text>
+<rect x="289.47" y="248.00" width="8.07" height="80.19" fill="#be582c"><title>Nature / 3_85.jpg  -6.1682 dB</title></rect>
+<rect x="298.55" y="248.00" width="8.07" height="24.71" fill="#be582c"><title>Nature / 3_134.jpg  -1.9007 dB</title></rect>
+<rect x="307.62" y="248.00" width="8.07" height="10.55" fill="#be582c"><title>Nature / 3_83.jpg  -0.8115 dB</title></rect>
+<rect x="316.69" y="248.00" width="8.07" height="3.94" fill="#be582c"><title>Nature / 1-2_31.jpg  -0.3033 dB</title></rect>
+<rect x="325.77" y="247.59" width="8.07" height="0.41" fill="#087d77"><title>Nature / 1-3_17.jpg  +0.0314 dB</title></rect>
+<rect x="334.84" y="246.87" width="8.07" height="1.13" fill="#087d77"><title>Nature / 1_83.jpg  +0.0871 dB</title></rect>
+<rect x="343.92" y="244.79" width="8.07" height="3.21" fill="#087d77"><title>Nature / 3_119.jpg  +0.2468 dB</title></rect>
+<rect x="352.99" y="243.81" width="8.07" height="4.19" fill="#087d77"><title>Nature / 3_14.jpg  +0.3223 dB</title></rect>
+<rect x="362.06" y="243.01" width="8.07" height="4.99" fill="#087d77"><title>Nature / 3_52.jpg  +0.3837 dB</title></rect>
+<rect x="371.14" y="242.43" width="8.07" height="5.57" fill="#087d77"><title>Nature / 1-2_50.jpg  +0.4282 dB</title></rect>
+<rect x="380.21" y="241.69" width="8.07" height="6.31" fill="#087d77"><title>Nature / 1_143.jpg  +0.4854 dB</title></rect>
+<rect x="389.28" y="235.82" width="8.07" height="12.18" fill="#087d77"><title>Nature / 3_19.jpg  +0.9369 dB</title></rect>
+<rect x="398.36" y="233.83" width="8.07" height="14.17" fill="#087d77"><title>Nature / 3_149.jpg  +1.0899 dB</title></rect>
+<rect x="407.43" y="230.54" width="8.07" height="17.46" fill="#087d77"><title>Nature / 3_49.jpg  +1.3432 dB</title></rect>
+<rect x="416.51" y="229.74" width="8.07" height="18.26" fill="#087d77"><title>Nature / 1-3_1.jpg  +1.4048 dB</title></rect>
+<rect x="425.58" y="226.96" width="8.07" height="21.04" fill="#087d77"><title>Nature / 1_2.jpg  +1.6183 dB</title></rect>
+<rect x="434.65" y="215.88" width="8.07" height="32.12" fill="#087d77"><title>Nature / 3_1.jpg  +2.4707 dB</title></rect>
+<rect x="443.73" y="200.72" width="8.07" height="47.28" fill="#087d77"><title>Nature / 1_38.jpg  +3.6372 dB</title></rect>
+<rect x="452.80" y="192.01" width="8.07" height="55.99" fill="#087d77"><title>Nature / 1-2_71.jpg  +4.3072 dB</title></rect>
+<rect x="461.87" y="185.01" width="8.07" height="62.99" fill="#087d77"><title>Nature / 3_35.jpg  +4.8452 dB</title></rect>
+<text x="380.21" y="405" text-anchor="middle" font-size="20" font-weight="bold">Nature</text>
+<text x="380.21" y="429" text-anchor="middle" font-size="17">DAI higher on 16/20</text>
+<rect x="500.95" y="248.00" width="8.07" height="116.20" fill="#be582c"><title>SIR2-Wild / 004.jpg  -8.9386 dB</title></rect>
+<rect x="510.02" y="248.00" width="8.07" height="48.98" fill="#be582c"><title>SIR2-Wild / 008.jpg  -3.7674 dB</title></rect>
+<rect x="519.09" y="248.00" width="8.07" height="41.90" fill="#be582c"><title>SIR2-Wild / 016.jpg  -3.2230 dB</title></rect>
+<rect x="528.17" y="248.00" width="8.07" height="40.52" fill="#be582c"><title>SIR2-Wild / 046.jpg  -3.1171 dB</title></rect>
+<rect x="537.24" y="248.00" width="8.07" height="35.33" fill="#be582c"><title>SIR2-Wild / 048.jpg  -2.7178 dB</title></rect>
+<rect x="546.32" y="248.00" width="8.07" height="31.38" fill="#be582c"><title>SIR2-Wild / 027.jpg  -2.4136 dB</title></rect>
+<rect x="555.39" y="248.00" width="8.07" height="30.81" fill="#be582c"><title>SIR2-Wild / 003.jpg  -2.3698 dB</title></rect>
+<rect x="564.46" y="248.00" width="8.07" height="28.85" fill="#be582c"><title>SIR2-Wild / 009.jpg  -2.2195 dB</title></rect>
+<rect x="573.54" y="248.00" width="8.07" height="22.27" fill="#be582c"><title>SIR2-Wild / 045.jpg  -1.7129 dB</title></rect>
+<rect x="582.61" y="248.00" width="8.07" height="16.73" fill="#be582c"><title>SIR2-Wild / 053.jpg  -1.2871 dB</title></rect>
+<rect x="591.68" y="248.00" width="8.07" height="14.32" fill="#be582c"><title>SIR2-Wild / 043.jpg  -1.1018 dB</title></rect>
+<rect x="600.76" y="248.00" width="8.07" height="10.73" fill="#be582c"><title>SIR2-Wild / 020.jpg  -0.8252 dB</title></rect>
+<rect x="609.83" y="248.00" width="8.07" height="10.59" fill="#be582c"><title>SIR2-Wild / 006.jpg  -0.8143 dB</title></rect>
+<rect x="618.91" y="248.00" width="8.07" height="10.09" fill="#be582c"><title>SIR2-Wild / 025.jpg  -0.7759 dB</title></rect>
+<rect x="627.98" y="248.00" width="8.07" height="9.32" fill="#be582c"><title>SIR2-Wild / 021.jpg  -0.7170 dB</title></rect>
+<rect x="637.05" y="248.00" width="8.07" height="8.81" fill="#be582c"><title>SIR2-Wild / 042.jpg  -0.6775 dB</title></rect>
+<rect x="646.13" y="248.00" width="8.07" height="6.45" fill="#be582c"><title>SIR2-Wild / 026.jpg  -0.4961 dB</title></rect>
+<rect x="655.20" y="248.00" width="8.07" height="6.12" fill="#be582c"><title>SIR2-Wild / 052.jpg  -0.4706 dB</title></rect>
+<rect x="664.27" y="248.00" width="8.07" height="5.48" fill="#be582c"><title>SIR2-Wild / 022.jpg  -0.4214 dB</title></rect>
+<rect x="673.35" y="248.00" width="8.07" height="5.07" fill="#be582c"><title>SIR2-Wild / 050.jpg  -0.3902 dB</title></rect>
+<rect x="682.42" y="248.00" width="8.07" height="3.50" fill="#be582c"><title>SIR2-Wild / 028.jpg  -0.2696 dB</title></rect>
+<rect x="691.49" y="248.00" width="8.07" height="3.35" fill="#be582c"><title>SIR2-Wild / 010.jpg  -0.2576 dB</title></rect>
+<rect x="700.57" y="248.00" width="8.07" height="3.14" fill="#be582c"><title>SIR2-Wild / 029.jpg  -0.2418 dB</title></rect>
+<rect x="709.64" y="248.00" width="8.07" height="1.48" fill="#be582c"><title>SIR2-Wild / 055.jpg  -0.1141 dB</title></rect>
+<rect x="718.72" y="248.00" width="8.07" height="1.35" fill="#be582c"><title>SIR2-Wild / 047.jpg  -0.1035 dB</title></rect>
+<rect x="727.79" y="248.00" width="8.07" height="1.27" fill="#be582c"><title>SIR2-Wild / 018.jpg  -0.0977 dB</title></rect>
+<rect x="736.86" y="248.00" width="8.07" height="0.77" fill="#be582c"><title>SIR2-Wild / 044.jpg  -0.0594 dB</title></rect>
+<rect x="745.94" y="248.00" width="8.07" height="0.17" fill="#be582c"><title>SIR2-Wild / 049.jpg  -0.0131 dB</title></rect>
+<rect x="755.01" y="247.45" width="8.07" height="0.55" fill="#087d77"><title>SIR2-Wild / 040.jpg  +0.0426 dB</title></rect>
+<rect x="764.08" y="246.24" width="8.07" height="1.76" fill="#087d77"><title>SIR2-Wild / 015.jpg  +0.1351 dB</title></rect>
+<rect x="773.16" y="245.94" width="8.07" height="2.06" fill="#087d77"><title>SIR2-Wild / 032.jpg  +0.1582 dB</title></rect>
+<rect x="782.23" y="245.15" width="8.07" height="2.85" fill="#087d77"><title>SIR2-Wild / 019.jpg  +0.2193 dB</title></rect>
+<rect x="791.31" y="241.98" width="8.07" height="6.02" fill="#087d77"><title>SIR2-Wild / 023.jpg  +0.4628 dB</title></rect>
+<rect x="800.38" y="241.27" width="8.07" height="6.73" fill="#087d77"><title>SIR2-Wild / 030.jpg  +0.5177 dB</title></rect>
+<rect x="809.45" y="240.42" width="8.07" height="7.58" fill="#087d77"><title>SIR2-Wild / 012.jpg  +0.5829 dB</title></rect>
+<rect x="818.53" y="237.14" width="8.07" height="10.86" fill="#087d77"><title>SIR2-Wild / 041.jpg  +0.8355 dB</title></rect>
+<rect x="827.60" y="234.99" width="8.07" height="13.01" fill="#087d77"><title>SIR2-Wild / 037.jpg  +1.0006 dB</title></rect>
+<rect x="836.67" y="230.96" width="8.07" height="17.04" fill="#087d77"><title>SIR2-Wild / 033.jpg  +1.3111 dB</title></rect>
+<rect x="845.75" y="228.39" width="8.07" height="19.61" fill="#087d77"><title>SIR2-Wild / 035.jpg  +1.5085 dB</title></rect>
+<rect x="854.82" y="227.44" width="8.07" height="20.56" fill="#087d77"><title>SIR2-Wild / 005.jpg  +1.5817 dB</title></rect>
+<rect x="863.89" y="224.05" width="8.07" height="23.95" fill="#087d77"><title>SIR2-Wild / 036.jpg  +1.8420 dB</title></rect>
+<rect x="872.97" y="223.44" width="8.07" height="24.56" fill="#087d77"><title>SIR2-Wild / 038.jpg  +1.8890 dB</title></rect>
+<rect x="882.04" y="219.88" width="8.07" height="28.12" fill="#087d77"><title>SIR2-Wild / 014.jpg  +2.1628 dB</title></rect>
+<rect x="891.12" y="218.96" width="8.07" height="29.04" fill="#087d77"><title>SIR2-Wild / 017.jpg  +2.2335 dB</title></rect>
+<rect x="900.19" y="214.38" width="8.07" height="33.62" fill="#087d77"><title>SIR2-Wild / 013.jpg  +2.5860 dB</title></rect>
+<rect x="909.26" y="210.22" width="8.07" height="37.78" fill="#087d77"><title>SIR2-Wild / 031.jpg  +2.9062 dB</title></rect>
+<rect x="918.34" y="204.95" width="8.07" height="43.05" fill="#087d77"><title>SIR2-Wild / 001.jpg  +3.3118 dB</title></rect>
+<rect x="927.41" y="201.97" width="8.07" height="46.03" fill="#087d77"><title>SIR2-Wild / 039.jpg  +3.5411 dB</title></rect>
+<rect x="936.48" y="199.26" width="8.07" height="48.74" fill="#087d77"><title>SIR2-Wild / 011.jpg  +3.7496 dB</title></rect>
+<rect x="945.56" y="191.38" width="8.07" height="56.62" fill="#087d77"><title>SIR2-Wild / 054.jpg  +4.3552 dB</title></rect>
+<rect x="954.63" y="188.71" width="8.07" height="59.29" fill="#087d77"><title>SIR2-Wild / 007.jpg  +4.5608 dB</title></rect>
+<rect x="963.71" y="188.68" width="8.07" height="59.32" fill="#087d77"><title>SIR2-Wild / 034.jpg  +4.5628 dB</title></rect>
+<rect x="972.78" y="187.37" width="8.07" height="60.63" fill="#087d77"><title>SIR2-Wild / 002.jpg  +4.6635 dB</title></rect>
+<rect x="981.85" y="186.02" width="8.07" height="61.98" fill="#087d77"><title>SIR2-Wild / 051.jpg  +4.7676 dB</title></rect>
+<rect x="990.93" y="175.20" width="8.07" height="72.80" fill="#087d77"><title>SIR2-Wild / 024.jpg  +5.5998 dB</title></rect>
+<text x="750.47" y="405" text-anchor="middle" font-size="20" font-weight="bold">SIR2-Wild</text>
+<text x="750.47" y="429" text-anchor="middle" font-size="17">DAI higher on 27/55</text>
+</g></svg>

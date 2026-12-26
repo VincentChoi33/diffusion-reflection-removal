@@ -6,10 +6,15 @@ Compare two public methods on 95 paired images, or explore the original conditio
 
 ## Verify the saved comparison
 
-Run the following command with Python 3.12. It uses only the standard library, checks that both methods scored the same files and recomputes the averages from the saved per-image results. It does not run either model.
+DAI averaged **+0.6014 dB** over RDNet, but RDNet had higher PSNR on **41 of 95** images. DAI had higher SSIM on 65. Each bar below compares the two predictions for one file. Orange bars favor RDNet, green bars favor DAI.
+
+![Paired PSNR differences. DAI scored higher on 11 of 20 Real20, 16 of 20 Nature and 27 of 55 SIR2-Wild images.](docs/assets/paired-psnr.svg)
+
+Use Python 3.12 and the standard library to check the 20/20/55 split, match filenames, recompute averages and regenerate the chart from the saved April 17, 2026 scores. Open the SVG in a browser and hover over a bar for the filename and difference. This verifies the stored scores without running either model.
 
 ```bash
-python scripts/verify_benchmarks.py
+python scripts/verify_benchmarks.py --chart outputs/paired-psnr.svg
+python -m unittest -v test_benchmarks
 ```
 
 | Dataset | Count | RDNet PSNR | RDNet SSIM | DAI PSNR | DAI SSIM | Δ PSNR |
